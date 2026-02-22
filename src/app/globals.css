@@ -1,26 +1,186 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+body {
+  @apply bg-[#F0F4EF];
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* Reusable component styles */
+.tag {
+  @apply rounded-full px-3 py-1 text-sm;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  &.tag-work {
+    background-color: #32373b;
+    color: #ffffff;
+    &:hover {
+      background-color: #4a4f53;
+    }
+  }
+
+  &.tag-front {
+    background-color: #96c5b0;
+    color: #ffffff;
+    &:hover {
+      background-color: #41765e;
+    }
+  }
+
+  &.tag-plop {
+    background-color: #f4d6cc;
+    color: #32373b;
+    &:hover {
+      background-color: #ecc4b8;
+    }
+  }
+
+  &.tag-misc {
+    background-color: #f4b860;
+    color: #32373b;
+    &:hover {
+      background-color: #eeaa48;
+    }
+  }
+
+  &.tag-important {
+    background-color: #c83e4d;
+    color: #ffffff;
+    &:hover {
+      background-color: #b23344;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.btn-primary {
+  @apply rounded-lg bg-[#5779A8] px-4 py-2 text-white transition-colors hover:bg-[#344966];
 }
+
+.search-input,
+.form-input {
+  @apply rounded-lg border border-gray-300 bg-white px-4 py-2 focus:ring-2 focus:ring-[#B4CDED] focus:outline-none;
+}
+
+.form-label {
+  @apply font-semibold text-[#0D1821];
+}
+
+.page-container {
+  @apply my-4 min-h-screen bg-[#F0F4EF];
+}
+
+/* Custom Markdown Styles (replaces @tailwindcss/typography since not compatible with tailwind 4!) */
+.markdown {
+  color: #0d1821; /* gray-700 */
+  line-height: 1.75;
+
+  h1 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+    color: #111827;
+  }
+
+  h2 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    line-height: 1.3;
+    color: #111827;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: #111827;
+  }
+
+  p {
+    margin-top: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  strong {
+    font-weight: 600;
+    color: #111827;
+  }
+
+  em {
+    font-style: italic;
+  }
+
+  code {
+    font-family: ui-monospace, monospace;
+    font-size: 0.875em;
+    background-color: #f3f4f6;
+    padding: 0.2em 0.4em;
+    border-radius: 0.25rem;
+    color: #1f2937;
+  }
+
+  pre {
+    background-color: #1f2937;
+    color: #f9fafb;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  pre code {
+    background-color: transparent;
+    padding: 0;
+    color: inherit;
+    font-size: 0.875rem;
+  }
+
+  ul,
+  ol {
+    margin-top: 1.25rem;
+    margin-bottom: 1.25rem;
+    padding-left: 1.5rem;
+  }
+
+  ul {
+    list-style-type: disc;
+  }
+
+  ol {
+    list-style-type: decimal;
+  }
+
+  li {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  a {
+    color: #3b82f6;
+    text-decoration: underline;
+  }
+
+  a:hover {
+    color: #2563eb;
+  }
+
+  blockquote {
+    border-left: 4px solid #e5e7eb;
+    padding-left: 1rem;
+    font-style: italic;
+    color: #6b7280;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+/*
+Ink Black #0D1821
+Yale Blue #344966 <-> #5779A8
+Power Blue #B4CDED
+Porcelain #F0F4EF
+Dry Sage #BFCC94
+*/
