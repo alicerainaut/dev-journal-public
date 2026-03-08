@@ -35,12 +35,12 @@ export const getAllEntries = (): Entry[] => {
 
       // Return the entry object
       return {
-        slug,
-        lastEditDate: data.lastEditDate,
-        title: data.title,
-        date: data.date,
-        tags: data.tags || [],
         content,
+        date: data.date,
+        lastEditDate: data.lastEditDate,
+        slug,
+        tags: data.tags || [],
+        title: data.title,
       };
     });
 
@@ -59,6 +59,7 @@ export function getEntry(slug: string): Entry | null {
       title: data.title,
       date: data.date,
       tags: data.tags || [],
+      lastEditDate: data.lastEditDate,
       content,
     };
   } catch (error) {

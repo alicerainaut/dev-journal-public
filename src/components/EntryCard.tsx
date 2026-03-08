@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { getTagClasses } from '@/lib/tag-categories';
 
 export const EntryCard = ({ entry }: { entry: Entry }) => {
-  const datesToDisplay = entry.lastEditDate
+  const dates = entry.lastEditDate
     ? `${entry.date} / ${entry.lastEditDate}`
     : entry.date;
   return (
@@ -15,7 +15,7 @@ export const EntryCard = ({ entry }: { entry: Entry }) => {
         </h2>
 
         {/* Date */}
-        <p className="mb-4 text-sm text-gray-500">{datesToDisplay}</p>
+        <p className="mb-4 text-sm text-gray-500">{dates}</p>
       </Link>
 
       {/* Tags */}

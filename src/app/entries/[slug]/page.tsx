@@ -22,6 +22,9 @@ const EntryPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
     notFound();
   }
 
+  const dates = entry.lastEditDate
+    ? `${entry.date} / ${entry.lastEditDate}`
+    : entry.date;
   return (
     <div className="page-container">
       <div className="mx-auto max-w-3xl">
@@ -39,7 +42,7 @@ const EntryPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
             {entry.title}
           </h1>
 
-          <p className="mb-4 text-gray-500">{entry.date}</p>
+          <p className="mb-4 text-gray-500">{dates}</p>
 
           {/* Tags */}
           <div className="mb-8 flex gap-2">
