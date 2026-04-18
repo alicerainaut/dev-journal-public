@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { getEntry } from '@/lib/entries';
 import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import Link from 'next/link';
 import { getAllEntries } from '@/lib/entries';
 import { EntryActions } from '@/components/EntryActions';
@@ -55,7 +56,9 @@ const EntryPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
 
           {/* Markdown content */}
           <div className="markdown">
-            <ReactMarkdown skipHtml>{entry.content}</ReactMarkdown>
+            <ReactMarkdown skipHtml remarkPlugins={[remarkGfm]}>
+              {entry.content}
+            </ReactMarkdown>
           </div>
 
           <EntryActions slug={entry.slug} />
