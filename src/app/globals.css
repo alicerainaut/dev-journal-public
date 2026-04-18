@@ -143,6 +143,19 @@ body {
     padding-left: 1.5rem;
   }
 
+  li:has(> input[type='checkbox']) {
+    list-style: none;
+    margin-left: -1.5rem;
+  }
+
+  input[type='checkbox'] {
+    margin-right: 0.4rem;
+    width: 1em;
+    height: 1em;
+    cursor: pointer;
+    accent-color: #5779a8;
+  }
+
   ul {
     list-style-type: disc;
   }

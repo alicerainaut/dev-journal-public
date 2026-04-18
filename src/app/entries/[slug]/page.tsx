@@ -1,10 +1,9 @@
 import { notFound } from 'next/navigation';
 import { getEntry } from '@/lib/entries';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
 import Link from 'next/link';
 import { getAllEntries } from '@/lib/entries';
 import { EntryActions } from '@/components/EntryActions';
+import { MarkdownContent } from '@/components/MarkdownContent';
 import { getTagClasses } from '@/lib/tag-categories';
 
 export function generateStaticParams() {
@@ -54,12 +53,12 @@ const EntryPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
             ))}
           </div>
 
-          {/* Markdown content */}
-          <div className="markdown">
-            <ReactMarkdown skipHtml remarkPlugins={[remarkGfm]}>
-              {entry.content}
-            </ReactMarkdown>
-          </div>
+          <MarkdownContent
+            slug={entry.slug}
+            initialContent={entry.content}
+            title={entry.title}
+            tags={entry.tags}
+          />
 
           <EntryActions slug={entry.slug} />
         </article>
